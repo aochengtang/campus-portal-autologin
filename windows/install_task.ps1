@@ -1,5 +1,19 @@
-$ScriptPath = Join-Path $PSScriptRoot 'auto_login.ps1'
+﻿param(
+    [switch]$Uninstall
+)
+
 $TaskName = 'CampusPortalAutoLogin'
+
+if ($Uninstall) {
+    Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction SilentlyContinue
+    Write-Output "已卸载任务计划: $TaskName"
+    exit 0
+}
+
+$ScriptPath = Join-Path $PSScriptRoot 'auto_login.ps1'
+if (-not (Test-Path $ScriptPath)) {
+    throw "未找到脚本: $ScriptPath"
+}
 
 $action = New-ScheduledTaskAction `
     -Execute 'powershell.exe' `
