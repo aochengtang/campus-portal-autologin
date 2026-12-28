@@ -58,10 +58,16 @@ is_screen_unlocked() {
 }
 
 get_top_pkg() {
-    # 提取当前前台应用包名，用于判断浏览器是否由模块拉起且仍停留在前台
-    dumpsys activity activities 2>/dev/null |
-        grep -m 1 -E 'topResumedActivity=|mResumedActivity:' |
-        sed -n 's/.* \([A-Za-z0-9_.]*\)\/[^ ]*.*/\1/p'
+    # 兼容 Android 10~15 / HyperOS (topResumedActivity / mResumedActivity / ResumedActivity / mFocusedApp)
+    pkg="$(dumpsys activity activities 2>/dev/null |
+        grep -m 1 -E 'topResumedActivity=|ResumedActivity:' |
+        sed -n 's/.* \([A-Za-z0-9_.]*\)\/[^ ]*.*/\1/p')"
+    if [ -z "$pkg" ]; then
+        pkg="$(dumpsys window 2>/dev/null |
+            grep -m 1 'mFocusedApp=' |
+            sed -n 's/.* \([A-Za-z0-9_.]*\)\/[^ ]*.*/\1/p')"
+    fi
+    printf '%s' "$pkg"
 }
 
 http_get() {
