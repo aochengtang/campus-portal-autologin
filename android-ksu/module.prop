@@ -1,0 +1,6 @@
+id=campus_portal_autologin
+name=Campus Portal AutoLogin
+version=v1.0
+versionCode=1
+author=campus-portal-autologin
+description=连上校园网且解锁屏幕时自动检测联网，未认证则自动拉起浏览器完成认证并返回
