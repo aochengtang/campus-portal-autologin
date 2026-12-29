@@ -2,7 +2,7 @@ import os
 import zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT_ZIP = os.path.join(ROOT, "CampusPortalAutoLogin_Android_KSU_v1.2.0.zip")
+OUT_ZIP = os.path.join(ROOT, "CampusPortalAutoLogin_Android_KSU_v1.3.0.zip")
 TARGETS = ["module.prop", "customize.sh", "service.sh"]
 
 with zipfile.ZipFile(OUT_ZIP, "w", zipfile.ZIP_DEFLATED) as zf:
