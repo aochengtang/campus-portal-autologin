@@ -13,8 +13,8 @@
 
 | 适用设备 | 下载文件名 | 安装方式 |
 | :--- | :--- | :--- |
-| 💻 **Windows 电脑** | **`CampusPortalAutoLogin_Windows_v1.2.0.zip`** | 解压后双击 **`1_Install_AutoLogin.bat`** 一键安装（免配置） |
-| 📱 **Android 手机（Root）** | **`CampusPortalAutoLogin_Android_KSU_v1.2.0.zip`** | **不要解压**，直接在 KernelSU / Magisk / APatch 刷入并重启（免配置） |
+| 💻 **Windows 电脑** | **`CampusPortalAutoLogin_Windows_v1.3.0.zip`** | 解压后双击 **`1_Install_AutoLogin.bat`** 一键安装（免配置） |
+| 📱 **Android 手机（Root）** | **`CampusPortalAutoLogin_Android_KSU_v1.3.0.zip`** | **不要解压**，直接在 KernelSU / Magisk / APatch 刷入并重启（免配置） |
 
 ---
 
@@ -30,7 +30,8 @@
   - 内置运行日志（`%LOCALAPPDATA%\CampusPortalAutoLogin\auto_login.log`），排查一目了然。
 - **Android Root 端（KernelSU / Magisk / APatch）**：
   - 默认零配置自动适配大多数高校认证网关；
-  - **会话过期自动重登**：已联网状态下低功耗休眠（每 30 秒检查 IP、不调 `dumpsys`），默认每 10 分钟静默探活一次，即使 IP 未变但校园网会话过期也会自动重登；
+  - **防 5G / 移动数据抢路由**：探活与拉起浏览器期间通过 `ip rule` 临时将探测与认证页流量强制绑定到 `wlan0` 路由表，彻底解决开着 5G 回宿舍时探活走了 5G 导致误判“已联网”或浏览器走 5G 打不开认证页的问题；
+  - **会话过期自动重登**：已联网状态下低功耗休眠（每 30 秒检查 IP、不调 `dumpsys`），默认每 10 分钟强制走 `wlan0` 探活一次，即使 IP 未变但校园网会话过期也会自动重登；
   - **防误退保护**：仅在浏览器确实由模块拉起、且登录完成时仍停留在当前前台时才自动按返回键，不会误退你正在看的应用或原有浏览器标签页。
 
 ---
@@ -40,7 +41,7 @@
 > **前提**：校园网 Wi-Fi 已勾选“自动连接”，且已在你的**系统默认浏览器**（Edge / Chrome 等）里手动完成过一次验证登录。
 
 ### 安装步骤
-1. 从 [Releases](https://github.com/aochengtang/campus-portal-autologin/releases/latest) 下载 **`CampusPortalAutoLogin_Windows_v1.2.0.zip`**，解压到固定目录（例如 `D:\CampusPortalAutoLogin\`，安装后请勿移动或删除该文件夹）；
+1. 从 [Releases](https://github.com/aochengtang/campus-portal-autologin/releases/latest) 下载 **`CampusPortalAutoLogin_Windows_v1.3.0.zip`**，解压到固定目录（例如 `D:\CampusPortalAutoLogin\`，安装后请勿移动或删除该文件夹）；
 2. 双击 **`1_Install_AutoLogin.bat`**，看到 `[成功]` 提示即可关闭窗口。
 
 ### 快捷脚本与日志
@@ -67,7 +68,7 @@ $BrowserProfile = ''      # 可选：Edge/Chrome 配置文件名（如 'Default'
 > **前提**：先在**手机默认浏览器**（小米浏览器 / Chrome / Edge 等）里手动完成过一次验证登录。
 
 ### 安装步骤
-1. 从 [Releases](https://github.com/aochengtang/campus-portal-autologin/releases/latest) 下载 **`CampusPortalAutoLogin_Android_KSU_v1.2.0.zip`**（**不要解压**）；
+1. 从 [Releases](https://github.com/aochengtang/campus-portal-autologin/releases/latest) 下载 **`CampusPortalAutoLogin_Android_KSU_v1.3.0.zip`**（**不要解压**）；
 2. 打开 **KernelSU / KernelSU-Next / Magisk / APatch → 模块 → 安装**，选择该 zip 并**重启手机**即可。
 
 ### 查看运行日志（排查用）
