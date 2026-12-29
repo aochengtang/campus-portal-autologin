@@ -1,6 +1,6 @@
 id=campus_portal_autologin
 name=Campus Portal AutoLogin (校园网自动登录)
-version=v1.2.0
-versionCode=3
+version=v1.3.0
+versionCode=4
 author=aochengtang
-description=开箱即用：自动检测校园网联网与会话过期，未认证时拉起浏览器认证并在前台未切换时自动返回
+description=开箱即用：强制绑定 wlan0 策略路由防 5G 流量误判，支持会话过期复查与前台防误退
